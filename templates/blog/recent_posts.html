@@ -1,0 +1,10 @@
+<div class="card">
+    <div class="card-header">Recent Posts</div>
+    <ul class="list-group list-group-flush">
+        {% for post in recent_posts %}
+            <li class="list-group-item"><a href="{% url 'post_detail' post.slug %}">{{ post.title }}</a></li>
+        {% empty %}
+            <li class="list-group-item">No recent posts.</li>
+        {% endfor %}
+    </ul>
+</div>
